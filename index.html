@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090805" id="meta-theme">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="PT Jayainterior Berkah Selalu — Kontraktor interior terkemuka di Jakarta dengan pengalaman 15 tahun.">
+<title>PT Jayainterior Berkah Selalu — Interior Contractor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --dark:#090805;--dark2:#111009;--dark3:#1a180f;
+  --gold:#c9a96e;--gold-l:#e8d5a3;--gold-d:#8a6c3a;
+  --white:#f7f3ed;--gray:#8a7f6e;--gray-l:#c8c0b0;
+  --border:rgba(201,169,110,.18);--border2:rgba(201,169,110,.35);
+  --ff-h:'Playfair Display',serif;
+  --ff-b:'Cormorant Garamond',serif;
+  --ff-u:'Montserrat',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+/* ─── LIGHT MODE ─── */
+[data-theme="light"]{
+  --dark:#faf7f2;--dark2:#f0ebe0;--dark3:#e6dfd3;
+  --white:#1a160e;--gray:#6b5e4e;--gray-l:#3d3326;
+  --border:rgba(138,108,58,.22);--border2:rgba(138,108,58,.5);
+}
+[data-theme="light"] body{background:var(--dark);color:var(--white)}
+[data-theme="light"] .h-bg{
+  background:linear-gradient(135deg,rgba(250,247,242,.92) 0%,rgba(250,247,242,.48) 50%,rgba(250,247,242,.9) 100%),
+  url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=80') center/cover no-repeat;
+}
+[data-theme="light"] nav.scrolled{background:rgba(250,247,242,.95);border-bottom-color:var(--border)}
+[data-theme="light"] .nav-ol{background:rgba(250,247,242,.98)}
+[data-theme="light"] #splash{background:var(--dark)}
+[data-theme="light"] .sp-geo{border-color:rgba(138,108,58,.12)}
+[data-theme="light"] .sp-ln{background:rgba(138,108,58,.08)}
+[data-theme="light"] footer{background:#ede7dc;border-top-color:var(--border)}
+[data-theme="light"] .modal{background:var(--dark2)}
+[data-theme="light"] .modal-bg{background:rgba(240,235,224,.88)}
+[data-theme="light"] .fi{background:rgba(0,0,0,.04);color:var(--white)}
+[data-theme="light"] .fi::placeholder{color:var(--gray)}
+[data-theme="light"] select option{background:var(--dark2);color:var(--white)}
+[data-theme="light"] #lbx{background:rgba(240,235,224,.97)}
+[data-theme="light"] .adm-item{background:rgba(0,0,0,.03)}
+[data-theme="light"] #cur{background:var(--gold-d)}
+[data-theme="light"] .h-grid{background-image:linear-gradient(rgba(138,108,58,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(138,108,58,.06) 1px,transparent 1px)}
+[data-theme="light"] .ts-card{border-color:var(--border)}
+[data-theme="light"] .ts-card.active{border-color:var(--border2)}
+[data-theme="light"] .ab-val{border-color:var(--border)}
+[data-theme="light"] #meta-theme{content:"#faf7f2"}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--dark);color:var(--white);font-family:var(--ff-b);overflow-x:hidden;cursor:none;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background .4s,color .4s}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+select option{background:var(--dark2);color:var(--white)}
+
+/* ─── READING PROGRESS BAR ─── */
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-l));z-index:700;width:0;transition:width .08s linear;pointer-events:none}
+
+/* ─── CURSOR ─── */
+#cur,#cur-r{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cur{width:10px;height:10px;background:var(--gold);transition:transform .1s}
+#cur-r{width:34px;height:34px;border:1px solid var(--gold);opacity:.5;transition:left .12s var(--ease),top .12s var(--ease)}
+
+/* ─── SPLASH ─── */
+#splash{
+  position:fixed;inset:0;background:var(--dark);z-index:8000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;transition:background .4s;
+}
+.sp-geo{position:absolute;border:1px solid rgba(201,169,110,.12);pointer-events:none}
+.sp-geo.r1{width:500px;height:500px;top:50%;left:50%;margin:-250px;animation:spinCW 30s linear infinite}
+.sp-geo.r2{width:350px;height:350px;top:50%;left:50%;margin:-175px;animation:spinCCW 20s linear infinite}
+.sp-geo.r3{width:200px;height:200px;top:50%;left:50%;margin:-100px;animation:spinCW 12s linear infinite}
+.sp-ln{position:absolute;background:rgba(201,169,110,.08)}
+.sp-ln.h{width:100%;height:1px}
+.sp-ln.v{width:1px;height:100%}
+@keyframes spinCW{to{transform:rotate(360deg)}}
+@keyframes spinCCW{to{transform:rotate(-360deg)}}
+
+.sp-logo{position:relative;z-index:1;text-align:center}
+.sp-welcome{font-family:var(--ff-u);font-size:.65rem;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);
+  opacity:0;animation:fadeUp .7s ease .4s forwards}
+.sp-name{font-family:var(--ff-h);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;line-height:1.1;
+  margin:.9rem 0 .4rem;opacity:0;animation:fadeUp .8s ease .9s forwards}
+.sp-name em{font-style:italic;color:var(--gold)}
+.sp-tag{font-family:var(--ff-b);font-style:italic;font-size:1.15rem;color:var(--gold-l);
+  opacity:0;animation:fadeUp .7s ease 1.4s forwards}
+.sp-bar{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:1.4rem auto;animation:barGrow .8s ease 1.8s forwards}
+.sp-sub{font-family:var(--ff-u);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gray);
+  opacity:0;animation:fadeUp .6s ease 2.2s forwards}
+
+.sp-prog{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);text-align:center}
+.sp-prog-bar{width:130px;height:1px;background:rgba(201,169,110,.15);position:relative;overflow:hidden}
+.sp-prog-fill{position:absolute;left:0;top:0;height:100%;background:var(--gold);animation:progFill 3s ease .5s forwards;width:0}
+.sp-prog-txt{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.25em;color:var(--gray);margin-top:8px;
+  opacity:0;animation:fadeIn .5s ease .5s forwards}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes barGrow{to{width:220px}}
+@keyframes progFill{to{width:100%}}
+@keyframes splashOut{to{opacity:0;transform:scale(1.04);pointer-events:none}}
+
+/* ─── NAV OVERLAY ─── */
+.nav-ol{
+  position:fixed;inset:0;background:rgba(9,8,5,.97);backdrop-filter:blur(16px);
+  z-index:600;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease),background .4s;
+}
+.nav-ol.open{opacity:1;pointer-events:all}
+.nav-ol-x{position:absolute;top:2rem;right:2.5rem;background:none;border:none;color:var(--gold);font-size:1.4rem;transition:transform .3s}
+.nav-ol-x:hover{transform:rotate(90deg)}
+.nav-ol ul{list-style:none;text-align:center}
+.nav-ol ul li{opacity:0;transform:translateY(28px);transition:all .4s}
+.nav-ol.open ul li{opacity:1;transform:translateY(0)}
+.nav-ol.open ul li:nth-child(1){transition-delay:.08s}
+.nav-ol.open ul li:nth-child(2){transition-delay:.16s}
+.nav-ol.open ul li:nth-child(3){transition-delay:.24s}
+.nav-ol.open ul li:nth-child(4){transition-delay:.32s}
+.nav-ol.open ul li:nth-child(5){transition-delay:.40s}
+.nav-ol.open ul li:nth-child(6){transition-delay:.48s}
+.nav-ol ul a{font-family:var(--ff-h);font-size:clamp(1.8rem,4vw,2.8rem);display:block;padding:.4rem 2rem;transition:color .3s}
+.nav-ol ul a:hover{color:var(--gold)}
+.nav-ol-sep{width:1px;height:50px;background:var(--border);margin:1rem auto}
+.nav-ol-adm{
+  font-family:var(--ff-u);font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--gold);background:none;border:1px solid var(--gold);padding:.7rem 2rem;
+  display:inline-flex;align-items:center;gap:.5rem;
+  opacity:0;transition:opacity .4s .55s,background .3s,color .3s;
+}
+.nav-ol.open .nav-ol-adm{opacity:1}
+.nav-ol-adm:hover{background:var(--gold);color:var(--dark)}
+
+/* ─── NAVBAR ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:1.6rem 3.5rem;display:flex;align-items:center;justify-content:space-between;
+  transition:padding .4s var(--ease),background .4s,border-color .4s;
+}
+nav.scrolled{background:rgba(9,8,5,.94);backdrop-filter:blur(18px);padding:1rem 3.5rem;border-bottom:1px solid var(--border)}
+.n-logo{display:flex;align-items:center;gap:12px}
+.n-logo-icon{
+  width:42px;height:42px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-h);font-size:.95rem;color:var(--gold);font-weight:700;flex-shrink:0;
+}
+.n-logo-txt .name{font-family:var(--ff-h);font-size:1.05rem;color:var(--white);line-height:1.1;font-weight:600}
+.n-logo-txt .sub{font-family:var(--ff-u);font-size:.5rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+.n-links{display:flex;gap:2.5rem;list-style:none}
+.n-links a{font-family:var(--ff-u);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-l);transition:color .3s;position:relative}
+.n-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.n-links a:hover{color:var(--gold)}
+.n-links a:hover::after{width:100%}
+
+/* ─── NAV CONTROLS (theme + lang + hamburger) ─── */
+.n-controls{display:flex;align-items:center;gap:.4rem}
+.n-ctrl-btn{
+  background:none;border:1px solid var(--border);color:var(--gold);
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  font-size:.82rem;transition:all .3s;cursor:pointer;flex-shrink:0;
+}
+.n-ctrl-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.n-lang-btn{width:auto;padding:0 .7rem;gap:.3rem;font-family:var(--ff-u);font-size:.5rem;letter-spacing:.15em;font-weight:600}
+.n-dots{background:none;border:none;display:flex;flex-direction:column;gap:5px;padding:6px;cursor:pointer}
+.n-dots span{width:5px;height:5px;border-radius:50%;background:var(--gold);display:block;transition:transform .3s}
+.n-dots:hover span:nth-child(1){transform:translateX(-3px)}
+.n-dots:hover span:nth-child(3){transform:translateX(3px)}
+
+/* ─── HERO ─── */
+#hero{height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.h-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(9,8,5,.92) 0%,rgba(9,8,5,.55) 50%,rgba(9,8,5,.88) 100%),
+  url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=80') center/cover no-repeat;
+  transition:background .4s;
+}
+.h-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(201,169,110,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.04) 1px,transparent 1px);
+  background-size:70px 70px}
+.h-content{position:relative;z-index:1;padding:0 5.5rem;max-width:820px}
+.h-label{font-family:var(--ff-u);font-size:.6rem;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .8s ease 4s forwards}
+.h-title{font-family:var(--ff-h);font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.08;font-weight:700;margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .8s ease 4.3s forwards}
+.h-title em{font-style:italic;color:var(--gold)}
+.h-desc{font-family:var(--ff-b);font-size:1.15rem;color:var(--gray-l);line-height:1.85;max-width:500px;margin-bottom:2.8rem;
+  opacity:0;animation:fadeUp .8s ease 4.6s forwards}
+.h-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease 4.9s forwards}
+.h-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);text-align:center;opacity:0;animation:fadeIn .8s ease 5.2s forwards}
+.h-scroll span{font-family:var(--ff-u);font-size:.5rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:8px}
+.h-scroll-ln{width:1px;height:46px;background:linear-gradient(to bottom,var(--gold),transparent);margin:0 auto;animation:scrollAnim 1.8s ease-in-out infinite}
+@keyframes scrollAnim{0%,100%{opacity:0;transform:translateY(-8px)}50%{opacity:1;transform:translateY(8px)}}
+.h-nums{position:absolute;right:5.5rem;bottom:8rem;display:flex;flex-direction:column;gap:2rem;text-align:right;
+  opacity:0;animation:fadeRight .8s ease 5s forwards}
+.h-num .n{font-family:var(--ff-h);font-size:2.6rem;color:var(--gold);line-height:1;font-weight:700}
+.h-num .l{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+
+/* ─── BUTTONS ─── */
+.btn-g{
+  font-family:var(--ff-u);font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;font-weight:600;
+  padding:.95rem 2.4rem;background:var(--gold);color:var(--dark);border:none;
+  transition:all .3s;display:inline-block;
+}
+.btn-g:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,169,110,.28)}
+.btn-o{
+  font-family:var(--ff-u);font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;
+  padding:.95rem 2.4rem;background:transparent;color:var(--white);border:1px solid rgba(247,243,237,.28);
+  transition:all .3s;display:inline-block;
+}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn-sm{font-size:.55rem;padding:.7rem 1.6rem}
+
+/* ─── SECTIONS ─── */
+section{padding:8rem 5.5rem}
+.s-label{font-family:var(--ff-u);font-size:.58rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.s-title{font-family:var(--ff-h);font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;margin-bottom:1.4rem}
+.s-desc{font-family:var(--ff-b);font-size:1.1rem;color:var(--gray-l);line-height:1.9;max-width:600px}
+em.g{font-style:italic;color:var(--gold)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.up{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* ─── ABOUT ─── */
+#about{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.ab-visual{position:relative}
+.ab-frame{position:absolute;top:-1.5rem;left:-1.5rem;right:2rem;bottom:1rem;border:1px solid rgba(201,169,110,.2);pointer-events:none}
+.ab-img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ab-badge{
+  position:absolute;bottom:-2rem;right:-2rem;width:148px;height:148px;background:var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+}
+.ab-badge .yr{font-family:var(--ff-h);font-size:2.2rem;font-weight:700;color:var(--dark);line-height:1}
+.ab-badge .yl{font-family:var(--ff-u);font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(9,8,5,.7)}
+.ab-vals{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2.8rem}
+.ab-val{padding:1.4rem;border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color .3s}
+.ab-val::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--gold);transition:height .5s}
+.ab-val:hover{border-color:var(--border2)}
+.ab-val:hover::before{height:100%}
+.ab-val .ico{font-size:1.1rem;color:var(--gold);margin-bottom:.6rem}
+.ab-val .t{font-family:var(--ff-h);font-size:.95rem;margin-bottom:.4rem}
+.ab-val .d{font-family:var(--ff-u);font-size:.62rem;color:var(--gray);line-height:1.6}
+
+/* ─── SERVICES ─── */
+#services{background:var(--dark2)}
+.sv-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;gap:2rem;flex-wrap:wrap}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.sv-card{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
+.sv-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s var(--ease)}
+.sv-card:hover .sv-bg{transform:scale(1.07)}
+.sv-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,8,5,.97) 0%,rgba(9,8,5,.15) 65%);transition:background .5s}
+.sv-card:hover .sv-overlay{background:linear-gradient(to top,rgba(9,8,5,.99) 0%,rgba(9,8,5,.45) 65%)}
+.sv-ico{position:absolute;top:1.8rem;right:1.8rem;width:48px;height:48px;border:1px solid rgba(201,169,110,.35);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem}
+.sv-body{position:absolute;bottom:0;left:0;right:0;padding:2rem;transform:translateY(6px);transition:transform .5s}
+.sv-card:hover .sv-body{transform:translateY(0)}
+.sv-num{font-family:var(--ff-u);font-size:.58rem;letter-spacing:.35em;color:var(--gold);margin-bottom:.4rem}
+.sv-title{font-family:var(--ff-h);font-size:1.4rem;margin-bottom:.8rem}
+.sv-desc{font-family:var(--ff-b);font-size:.92rem;color:var(--gray-l);line-height:1.7;max-height:0;overflow:hidden;opacity:0;transform:translateY(8px);transition:all .5s .08s}
+.sv-card:hover .sv-desc{max-height:80px;opacity:1;transform:translateY(0)}
+
+/* ─── PORTFOLIO ─── */
+.pf-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;gap:2rem;flex-wrap:wrap}
+.pf-filters{display:flex;gap:.75rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.pf-filter{font-family:var(--ff-u);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;padding:.45rem 1.4rem;background:none;border:1px solid var(--border);color:var(--gray);transition:all .3s}
+.pf-filter:hover,.pf-filter.active{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pf-item{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+.pf-item.wide{grid-column:span 2;aspect-ratio:16/9}
+.pf-item.tall{grid-row:span 2;aspect-ratio:2/3}
+.pf-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pf-item:hover img{transform:scale(1.07)}
+.pf-item-ol{
+  position:absolute;inset:0;background:linear-gradient(to top,rgba(9,8,5,.92) 0%,transparent 60%);
+  opacity:0;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:1.4rem;
+}
+.pf-item:hover .pf-item-ol{opacity:1}
+.pf-item-cat{font-family:var(--ff-u);font-size:.52rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.pf-item-name{font-family:var(--ff-h);font-size:1.05rem}
+.pf-item-desc{font-family:var(--ff-b);font-size:.88rem;color:var(--gray-l);margin-top:.25rem}
+.pf-eye{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);width:54px;height:54px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);transition:transform .4s;font-size:1.1rem}
+.pf-item:hover .pf-eye{transform:translate(-50%,-50%) scale(1)}
+.pf-empty{grid-column:1/-1;text-align:center;padding:5rem 2rem;color:var(--gray)}
+.pf-empty i{font-size:2.5rem;color:var(--gold);margin-bottom:1rem;display:block}
+
+/* ─── STATS ─── */
+#stats{background:var(--gold);padding:5.5rem}
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.st-item .n{font-family:var(--ff-h);font-size:3.5rem;font-weight:700;color:var(--dark);line-height:1}
+.st-item .u{font-family:var(--ff-h);font-size:1.6rem;color:var(--dark)}
+.st-item .l{font-family:var(--ff-u);font-size:.57rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(9,8,5,.65);margin-top:.4rem}
+
+/* ─── PROCESS ─── */
+#process{background:var(--dark2)}
+.pr-head{text-align:center;margin-bottom:4.5rem}
+.pr-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.pr-steps::before{content:'';position:absolute;top:40px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.pr-step{text-align:center;padding:0 1rem;position:relative}
+.pr-num{
+  width:80px;height:80px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.4rem;font-family:var(--ff-h);font-size:1.5rem;color:var(--gold);background:var(--dark2);
+  position:relative;z-index:1;transition:all .3s;
+}
+.pr-step:hover .pr-num{background:var(--gold);color:var(--dark)}
+.pr-step-title{font-family:var(--ff-h);font-size:1rem;margin-bottom:.5rem}
+.pr-step-desc{font-family:var(--ff-u);font-size:.6rem;color:var(--gray);line-height:1.65}
+
+/* ─── TEAM ─── */
+#team{background:var(--dark)}
+.tm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+.tm-card{position:relative;overflow:hidden;cursor:default}
+.tm-card img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .7s var(--ease)}
+.tm-card:hover img{transform:scale(1.06)}
+.tm-info{
+  position:absolute;bottom:0;left:0;right:0;padding:1.5rem;
+  background:linear-gradient(to top,rgba(9,8,5,.95) 0%,transparent 100%);
+  transform:translateY(4px);transition:transform .4s;
+}
+.tm-card:hover .tm-info{transform:translateY(0)}
+.tm-name{font-family:var(--ff-h);font-size:1.05rem;margin-bottom:.2rem}
+.tm-role{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{overflow:hidden;background:var(--dark3)}
+.ts-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem}
+.ts-track-wrap{overflow:hidden}
+.ts-track{display:flex;gap:1.5rem;transition:transform .55s var(--ease)}
+.ts-card{min-width:360px;max-width:360px;border:1px solid var(--border);padding:2.4rem;position:relative;flex-shrink:0;transition:border-color .4s}
+.ts-card.active{border-color:var(--border2)}
+.ts-q{font-family:var(--ff-h);font-size:3.5rem;color:var(--gold);opacity:.28;line-height:.5;margin-bottom:.9rem}
+.ts-text{font-family:var(--ff-b);font-style:italic;font-size:1.03rem;color:var(--gray-l);line-height:1.85;margin-bottom:1.4rem}
+.ts-auth{display:flex;align-items:center;gap:.9rem}
+.ts-av{width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:rgba(201,169,110,.12);display:flex;align-items:center;justify-content:center;font-family:var(--ff-h);font-size:1.1rem;color:var(--gold);flex-shrink:0}
+.ts-aname{font-family:var(--ff-h);font-size:.95rem}
+.ts-arole{font-family:var(--ff-u);font-size:.55rem;color:var(--gold);letter-spacing:.12em}
+.ts-stars{position:absolute;top:2.2rem;right:2rem;color:var(--gold);font-size:.72rem;letter-spacing:2px}
+.ts-nav{display:flex;gap:.5rem}
+.ts-nav button{width:48px;height:48px;border:1px solid var(--border);background:none;color:var(--gold);font-size:.95rem;transition:all .3s}
+.ts-nav button:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+
+/* ─── CTA BAND ─── */
+#cta{
+  background:linear-gradient(rgba(9,8,5,.82),rgba(9,8,5,.82)),
+  url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1920&q=80') center/cover fixed;
+  text-align:center;padding:10rem 5.5rem;
+}
+.cta-inner{max-width:700px;margin:0 auto}
+.cta-title{font-family:var(--ff-h);font-size:clamp(2rem,4vw,3.4rem);margin-bottom:1.4rem}
+.cta-desc{font-family:var(--ff-b);font-size:1.1rem;color:var(--gray-l);line-height:1.85;margin-bottom:3rem}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ─── CONTACT ─── */
+#contact{display:grid;grid-template-columns:1fr 1fr;gap:6rem;background:var(--dark2)}
+.co-list{display:flex;flex-direction:column;gap:0}
+.co-item{display:flex;gap:1.4rem;padding:1.6rem 0;border-bottom:1px solid var(--border)}
+.co-item:first-child{padding-top:0}
+.co-ico{width:50px;height:50px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;font-size:1rem}
+.co-lbl{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.co-val{font-family:var(--ff-b);font-size:1.05rem;color:var(--white)}
+.fg{margin-bottom:1.4rem}
+.fl{display:block;font-family:var(--ff-u);font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.45rem}
+.fi{
+  width:100%;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--white);
+  padding:.85rem 1.15rem;font-family:var(--ff-b);font-size:1rem;outline:none;transition:border-color .3s;
+  -webkit-appearance:none;appearance:none;border-radius:0;
+}
+.fi:focus{border-color:var(--gold)}
+.fi::placeholder{color:var(--gray)}
+textarea.fi{resize:vertical;min-height:110px}
+select.fi option{background:var(--dark2)}
+
+/* ─── FOOTER ─── */
+footer{background:#060504;padding:4.5rem 5.5rem 2rem;border-top:1px solid var(--border);transition:background .4s}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.ft-brand .desc{font-family:var(--ff-b);font-size:.95rem;color:var(--gray);line-height:1.85;margin:1rem 0 1.5rem}
+.ft-soc{display:flex;gap:.6rem}
+.ft-soc a{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:.82rem;transition:all .3s}
+.ft-soc a:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.ft-col h4{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:.7rem}
+.ft-col a{font-family:var(--ff-b);font-size:.95rem;color:var(--gray);transition:color .3s}
+.ft-col a:hover{color:var(--gold)}
+.ft-bot{border-top:1px solid var(--border);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.ft-bot p{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.1em;color:var(--gray)}
+
+/* ─── FLOATS ─── */
+.wa-btn{
+  position:fixed;bottom:2rem;right:2rem;width:58px;height:58px;background:#25D366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:white;font-size:1.35rem;z-index:400;
+  box-shadow:0 4px 18px rgba(37,211,102,.38);transition:transform .3s,box-shadow .3s;
+  animation:waPulse 2.5s ease-in-out infinite;-webkit-tap-highlight-color:transparent;
+}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 6px 26px rgba(37,211,102,.5)}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.38)}50%{box-shadow:0 4px 28px rgba(37,211,102,.55)}}
+.top-btn{
+  position:fixed;bottom:2rem;right:5.5rem;width:46px;height:46px;border:1px solid var(--gold);
+  background:rgba(9,8,5,.9);display:flex;align-items:center;justify-content:center;color:var(--gold);
+  z-index:400;opacity:0;transform:translateY(8px);transition:all .3s;font-size:.9rem;
+}
+.top-btn.vis{opacity:1;transform:translateY(0)}
+.top-btn:hover{background:var(--gold);color:var(--dark)}
+
+/* ─── FLOATING CONSULTATION CTA ─── */
+#float-cta{
+  position:fixed;bottom:6.5rem;right:1rem;z-index:400;
+  opacity:0;transform:translateX(120px);transition:all .5s var(--ease);pointer-events:none;
+}
+#float-cta.vis{opacity:1;transform:translateX(0);pointer-events:all}
+.float-cta-inner{
+  background:var(--gold);color:var(--dark);
+  font-family:var(--ff-u);font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  padding:.7rem 1rem .7rem .85rem;display:flex;align-items:center;gap:.55rem;
+  box-shadow:0 6px 24px rgba(201,169,110,.35);cursor:pointer;border:none;
+  white-space:nowrap;-webkit-tap-highlight-color:transparent;
+}
+.float-cta-inner:hover{background:var(--gold-l)}
+.float-cta-inner i{font-size:.9rem}
+#float-cta-close{
+  position:absolute;top:-.7rem;right:-.7rem;width:20px;height:20px;border-radius:50%;
+  background:var(--dark);border:1px solid var(--border2);color:var(--gold);
+  font-size:.55rem;display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+
+/* ─── MODAL ─── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);z-index:900;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--dark2);border:1px solid var(--border);width:90%;max-width:480px;padding:3rem;
+  position:relative;transform:translateY(16px);transition:transform .4s,background .4s;max-height:90vh;overflow-y:auto;
+}
+.modal-bg.open .modal{transform:translateY(0)}
+.modal.wide{max-width:680px}
+.modal-x{position:absolute;top:1.4rem;right:1.4rem;background:none;border:none;color:var(--gray);font-size:1.1rem;transition:color .3s}
+.modal-x:hover{color:var(--gold)}
+.modal-sub{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.modal-title{font-family:var(--ff-h);font-size:1.9rem;margin-bottom:2rem}
+.err-box{background:rgba(255,70,70,.08);border:1px solid rgba(255,70,70,.25);padding:.7rem 1rem;margin-bottom:1rem;font-family:var(--ff-u);font-size:.65rem;color:#f55;letter-spacing:.05em;display:none}
+
+/* Admin tabs */
+.adm-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.adm-tab{font-family:var(--ff-u);font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;padding:.7rem 1.4rem;background:none;border:none;color:var(--gray);border-bottom:2px solid transparent;transition:all .3s}
+.adm-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.adm-pane{display:none}
+.adm-pane.active{display:block}
+
+/* Upload area */
+.up-area{border:2px dashed var(--border);padding:2.8rem;text-align:center;cursor:pointer;transition:border-color .3s;margin-bottom:1.4rem}
+.up-area:hover,.up-area.over{border-color:var(--gold)}
+.up-area i{font-size:1.8rem;color:var(--gold);margin-bottom:.7rem;display:block}
+.up-area p{font-family:var(--ff-u);font-size:.62rem;color:var(--gray)}
+.up-area p.small{font-size:.55rem;margin-top:.3rem}
+.up-prev{width:100%;max-height:200px;object-fit:cover;margin-bottom:1.2rem;display:none}
+
+/* Admin list */
+.adm-list{display:flex;flex-direction:column;gap:.65rem;margin-top:.5rem;max-height:420px;overflow-y:auto}
+.adm-item{display:flex;gap:.9rem;align-items:center;padding:.7rem;border:1px solid var(--border);background:rgba(255,255,255,.02)}
+.adm-thumb{width:58px;height:58px;object-fit:cover;flex-shrink:0;background:var(--border)}
+.adm-info{flex:1;min-width:0}
+.adm-info .nm{font-family:var(--ff-h);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-info .ct{font-family:var(--ff-u);font-size:.52rem;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+.adm-del{width:34px;height:34px;border:1px solid rgba(255,80,80,.25);background:none;color:rgba(255,80,80,.6);font-size:.8rem;flex-shrink:0;transition:all .3s}
+.adm-del:hover{border-color:rgba(255,80,80,.6);color:#f55;background:rgba(255,80,80,.08)}
+.adm-count{font-family:var(--ff-u);font-size:.62rem;color:var(--gray);margin-bottom:.9rem}
+.adm-count span{color:var(--gold)}
+
+/* ─── LOADING spinner ─── */
+.adm-loading{text-align:center;padding:2rem;color:var(--gray);font-family:var(--ff-u);font-size:.6rem;letter-spacing:.2em}
+
+/* ─── LIGHTBOX ─── */
+#lbx{
+  position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:2000;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+#lbx.open{opacity:1;pointer-events:all}
+#lbx img{max-width:88vw;max-height:85vh;object-fit:contain}
+#lbx-x{position:absolute;top:1.8rem;right:1.8rem;background:none;border:1px solid var(--border);color:var(--white);width:48px;height:48px;font-size:1.1rem;transition:all .3s}
+#lbx-x:hover{border-color:var(--gold);color:var(--gold)}
+#lbx-info{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);text-align:center}
+#lbx-title{font-family:var(--ff-h);font-size:1.2rem;margin-bottom:.25rem}
+#lbx-cat{font-family:var(--ff-u);font-size:.55rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+
+/* ─── TOAST ─── */
+#toast{
+  position:fixed;bottom:5.5rem;right:2rem;background:var(--gold);color:var(--dark);
+  font-family:var(--ff-u);font-size:.65rem;letter-spacing:.1em;padding:.9rem 1.4rem;
+  z-index:3000;opacity:0;transform:translateY(8px);transition:all .35s;pointer-events:none;max-width:280px;
+}
+#toast.show{opacity:1;transform:translateY(0)}
+#toast.err{background:#e55;color:#fff}
+
+/* ─── RESPONSIVE ─── */
+@keyframes fadeRight{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+
+@media(max-width:1100px){
+  section{padding:6rem 3rem}
+  nav{padding:1.4rem 2.5rem}
+  nav.scrolled{padding:.9rem 2.5rem}
+  .h-content{padding:0 3rem}
+  .h-nums{right:3rem}
+  #about{grid-template-columns:1fr;gap:3.5rem}
+  .ab-frame{display:none}
+  .ab-badge{bottom:1rem;right:1rem}
+  .sv-grid{grid-template-columns:1fr 1fr}
+  .pf-grid{grid-template-columns:1fr 1fr}
+  .pf-item.wide{grid-column:span 2}
+  .pf-item.tall{grid-row:span 1;aspect-ratio:4/3}
+  .st-grid{grid-template-columns:1fr 1fr;gap:3rem}
+  .pr-steps{grid-template-columns:1fr 1fr;gap:2rem}
+  .pr-steps::before{display:none}
+  .tm-grid{grid-template-columns:1fr 1fr}
+  #contact{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .h-nums{display:none}
+}
+@media(max-width:768px){
+  section{padding:5rem 1.5rem}
+  nav,nav.scrolled{padding:1rem 1.5rem}
+  .n-links{display:none}
+  .n-lang-btn span.lang-label{display:none}
+  .h-content{padding:0 1.5rem}
+  .sv-grid,.tm-grid{grid-template-columns:1fr}
+  .pf-grid{grid-template-columns:1fr}
+  .pf-item.wide,.pf-item.tall{grid-column:span 1;grid-row:span 1;aspect-ratio:4/3}
+  .st-grid{grid-template-columns:1fr 1fr}
+  .pr-steps{grid-template-columns:1fr}
+  .sv-head,.pf-head,.ts-head{flex-direction:column;align-items:flex-start;gap:1rem}
+  #cta{padding:6rem 1.5rem;background-attachment:scroll}
+  footer{padding:3rem 1.5rem 2rem}
+  .ft-grid{grid-template-columns:1fr;gap:2rem}
+  .ft-bot{flex-direction:column;text-align:center}
+  body{cursor:auto}
+  #cur,#cur-r{display:none}
+  /* Better touch targets for mobile */
+  .btn-g,.btn-o{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+  .pf-filter{min-height:40px}
+  .ts-nav button{width:54px;height:54px}
+  #float-cta{bottom:5.5rem;right:.75rem}
+  .top-btn{right:4.5rem}
+}
+@media(max-width:480px){
+  .n-ctrl-btn{width:32px;height:32px;font-size:.75rem}
+  .n-lang-btn{padding:0 .5rem}
+  .h-btns{flex-direction:column;align-items:flex-start}
+  .h-btns .btn-g,.h-btns .btn-o{width:100%;text-align:center;justify-content:center}
+  .cta-btns{flex-direction:column;align-items:center}
+  .cta-btns .btn-g,.cta-btns .btn-o{width:100%;max-width:280px;justify-content:center}
+  .ab-vals{grid-template-columns:1fr}
+  section{padding:4rem 1.2rem}
+}
+/* Smooth touch scrolling */
+@media(hover:none){
+  .pf-item .pf-item-ol{opacity:1;background:linear-gradient(to top,rgba(9,8,5,.85) 0%,transparent 50%)}
+  .pf-item .pf-eye{display:none}
+  .sv-card .sv-body{transform:translateY(0)}
+  .sv-card .sv-desc{max-height:80px;opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Cursor -->
+<div id="cur"></div><div id="cur-r"></div>
+
+<!-- ════════════ SPLASH ════════════ -->
+<div id="splash">
+  <div class="sp-ln h" style="top:30%"></div>
+  <div class="sp-ln h" style="top:70%"></div>
+  <div class="sp-ln v" style="left:30%"></div>
+  <div class="sp-ln v" style="left:70%"></div>
+  <div class="sp-geo r1"></div>
+  <div class="sp-geo r2"></div>
+  <div class="sp-geo r3"></div>
+  <div class="sp-logo">
+    <p class="sp-welcome" data-i18n="splash.welcome">— Selamat Datang —</p>
+    <h1 class="sp-name">PT Jayainterior<br><em>Berkah Selalu</em></h1>
+    <div class="sp-bar"></div>
+    <p class="sp-tag" data-i18n="splash.tag">Interior Contractor &amp; Design Solutions</p>
+    <p class="sp-sub" style="margin-top:.4rem">Jakarta, Indonesia &nbsp;·&nbsp; Est. 2010</p>
+  </div>
+  <div class="sp-prog">
+    <div class="sp-prog-bar"><div class="sp-prog-fill"></div></div>
+    <p class="sp-prog-txt" data-i18n="splash.loading">Memuat halaman…</p>
+  </div>
+</div>
+
+<!-- ════════════ NAV OVERLAY ════════════ -->
+<div class="nav-ol" id="nav-ol">
+  <button class="nav-ol-x" onclick="closeNav()"><i class="fas fa-times"></i></button>
+  <ul>
+    <li><a href="#hero" onclick="closeNav()" data-i18n="nav.home">Beranda</a></li>
+    <li><a href="#about" onclick="closeNav()" data-i18n="nav.about">Tentang Kami</a></li>
+    <li><a href="#services" onclick="closeNav()" data-i18n="nav.services">Layanan</a></li>
+    <li><a href="#portfolio" onclick="closeNav()" data-i18n="nav.portfolio">Portofolio</a></li>
+    <li><a href="#process" onclick="closeNav()" data-i18n="nav.process">Cara Kerja</a></li>
+    <li><a href="#contact" onclick="closeNav()" data-i18n="nav.contact">Kontak</a></li>
+  </ul>
+  <div class="nav-ol-sep"></div>
+  <button class="nav-ol-adm" onclick="closeNav();openModal('m-login')">
+    <i class="fas fa-lock"></i> <span data-i18n="nav.admin">Admin Login</span>
+  </button>
+</div>
+
+<!-- ════════════ NAVBAR ════════════ -->
+<nav id="nav">
+  <a href="#hero" class="n-logo">
+    <div class="n-logo-icon">JB</div>
+    <div class="n-logo-txt">
+      <div class="name">PT Jayainterior</div>
+      <div class="sub">Berkah Selalu</div>
+    </div>
+  </a>
+  <ul class="n-links">
+    <li><a href="#about" data-i18n="nav.about">Tentang</a></li>
+    <li><a href="#services" data-i18n="nav.services">Layanan</a></li>
+    <li><a href="#portfolio" data-i18n="nav.portfolio">Portofolio</a></li>
+    <li><a href="#process" data-i18n="nav.process">Cara Kerja</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
+  </ul>
+  <div class="n-controls">
+    <!-- Language Toggle -->
+    <button class="n-ctrl-btn n-lang-btn" id="lang-btn" onclick="toggleLang()" title="Switch Language / Ganti Bahasa" aria-label="Toggle language">
+      <i class="fas fa-globe"></i>
+      <span class="lang-label" id="lang-label">ID</span>
+    </button>
+    <!-- Theme Toggle -->
+    <button class="n-ctrl-btn" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <i class="fas fa-moon" id="theme-icon"></i>
+    </button>
+    <!-- Hamburger -->
+    <button class="n-dots" onclick="openNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section id="hero">
+  <div class="h-bg"></div>
+  <div class="h-grid"></div>
+  <div class="h-content">
+    <p class="h-label" data-i18n="hero.label">Interior Contractor Professional</p>
+    <h1 class="h-title" data-i18n="hero.title">Ruang yang <em>Bercerita</em><br>Karya yang Abadi</h1>
+    <p class="h-desc" data-i18n="hero.desc">Kami merancang dan mewujudkan ruang interior yang mencerminkan karakter, keindahan, dan fungsi. Dari konsep hingga penyelesaian, kami hadir untuk Anda.</p>
+    <div class="h-btns">
+      <a href="#portfolio" class="btn-g" data-i18n="hero.btn1">Lihat Portofolio</a>
+      <a href="#contact" class="btn-o" data-i18n="hero.btn2">Konsultasi Gratis</a>
+    </div>
+  </div>
+  <div class="h-nums">
+    <div class="h-num"><div class="n" data-cnt="250">0</div><div class="l" data-i18n="hero.stat1">Proyek Selesai</div></div>
+    <div class="h-num"><div class="n" data-cnt="15">0</div><div class="l" data-i18n="hero.stat2">Tahun Pengalaman</div></div>
+    <div class="h-num"><div class="n" data-cnt="98">0</div><div class="l" data-i18n="hero.stat3">Klien Puas (%)</div></div>
+  </div>
+  <div class="h-scroll"><span data-i18n="hero.scroll">Scroll</span><div class="h-scroll-ln"></div></div>
+</section>
+
+<!-- ════════════ ABOUT ════════════ -->
+<section id="about">
+  <div class="ab-visual rv">
+    <div class="ab-frame"></div>
+    <img class="ab-img" src="https://images.unsplash.com/photo-1616137466211-f939a420be84?w=900&q=80" alt="Interior Design Studio" loading="lazy">
+    <div class="ab-badge"><div class="yr">15</div><div class="yl" data-i18n="about.badge">Tahun<br>Berpengalaman</div></div>
+  </div>
+  <div class="ab-content rv d2">
+    <p class="s-label" data-i18n="about.label">Tentang Kami</p>
+    <h2 class="s-title" data-i18n="about.title">Kepercayaan yang<br><em class="g">Terbangun Bertahun-tahun</em></h2>
+    <p class="s-desc" data-i18n="about.desc1">PT Jayainterior Berkah Selalu adalah perusahaan kontraktor interior terkemuka di Jakarta. Dengan pengalaman lebih dari 15 tahun, kami telah menyelesaikan lebih dari 250 proyek residensial mewah hingga komersial skala besar.</p>
+    <p class="s-desc" style="margin-top:.9rem" data-i18n="about.desc2">Tim desainer berpengalaman dan tenaga ahli terlatih kami berkomitmen menghadirkan kualitas terbaik dalam setiap detail pekerjaan, tepat waktu, dan sesuai anggaran.</p>
+    <div class="ab-vals">
+      <div class="ab-val rv d1"><div class="ico"><i class="fas fa-gem"></i></div><div class="t" data-i18n="about.val1t">Kualitas Premium</div><div class="d" data-i18n="about.val1d">Material pilihan, pengerjaan presisi tinggi</div></div>
+      <div class="ab-val rv d2"><div class="ico"><i class="fas fa-clock"></i></div><div class="t" data-i18n="about.val2t">Tepat Waktu</div><div class="d" data-i18n="about.val2d">Komitmen penyelesaian sesuai jadwal</div></div>
+      <div class="ab-val rv d3"><div class="ico"><i class="fas fa-pencil-ruler"></i></div><div class="t" data-i18n="about.val3t">Desain Unik</div><div class="d" data-i18n="about.val3d">Setiap proyek dirancang khusus untuk Anda</div></div>
+      <div class="ab-val rv d4"><div class="ico"><i class="fas fa-shield-alt"></i></div><div class="t" data-i18n="about.val4t">Bergaransi</div><div class="d" data-i18n="about.val4d">Garansi pengerjaan hingga 2 tahun</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SERVICES ════════════ -->
+<section id="services">
+  <div class="sv-head rv">
+    <div>
+      <p class="s-label" data-i18n="sv.label">Layanan Kami</p>
+      <h2 class="s-title" data-i18n="sv.title">Solusi Interior<br><em class="g">Lengkap untuk Anda</em></h2>
+    </div>
+    <p class="s-desc" style="max-width:340px" data-i18n="sv.desc">Layanan terpadu dari konsultasi desain hingga eksekusi penuh oleh tim profesional.</p>
+  </div>
+  <div class="sv-grid rv d1">
+    <div class="sv-card"><div class="sv-bg" style="background-image:url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80')"></div><div class="sv-overlay"></div><div class="sv-ico"><i class="fas fa-home"></i></div><div class="sv-body"><div class="sv-num">01</div><div class="sv-title" data-i18n="sv1.title">Interior Residensial</div><div class="sv-desc" data-i18n="sv1.desc">Wujudkan hunian impian dengan desain elegan yang mencerminkan kepribadian Anda.</div></div></div>
+    <div class="sv-card"><div class="sv-bg" style="background-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80')"></div><div class="sv-overlay"></div><div class="sv-ico"><i class="fas fa-building"></i></div><div class="sv-body"><div class="sv-num">02</div><div class="sv-title" data-i18n="sv2.title">Interior Komersial</div><div class="sv-desc" data-i18n="sv2.desc">Ruang kantor dan bisnis yang dirancang untuk produktivitas dan profesionalisme.</div></div></div>
+    <div class="sv-card"><div class="sv-bg" style="background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80')"></div><div class="sv-overlay"></div><div class="sv-ico"><i class="fas fa-couch"></i></div><div class="sv-body"><div class="sv-num">03</div><div class="sv-title" data-i18n="sv3.title">Furnitur Custom</div><div class="sv-desc" data-i18n="sv3.desc">Furnitur berkualitas tinggi, dibuat khusus sesuai dimensi dan kebutuhan ruang Anda.</div></div></div>
+    <div class="sv-card"><div class="sv-bg" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80')"></div><div class="sv-overlay"></div><div class="sv-ico"><i class="fas fa-utensils"></i></div><div class="sv-body"><div class="sv-num">04</div><div class="sv-title" data-i18n="sv4.title">Restoran &amp; Cafe</div><div class="sv-desc" data-i18n="sv4.desc">Atmosfer kuliner yang menggugah selera dan menciptakan pengalaman makan tak terlupakan.</div></div></div>
+    <div class="sv-card"><div class="sv-bg" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80')"></div><div class="sv-overlay"></div><div class="sv-ico"><i class="fas fa-hotel"></i></div><div class="sv-body"><div class="sv-num">05</div><div class="sv-title" data-i18n="sv5.title">Hotel &amp; Hospitality</div><div class="sv-desc" data-i18n="sv5.desc">Desain hotel bintang yang menciptakan pengalaman menginap tak terlupakan bagi tamu.</div></div></div>
+    <div class="sv-card"><div class="sv-bg" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80')"></div><div class="sv-overlay"></div><div class="sv-ico"><i class="fas fa-hard-hat"></i></div><div class="sv-body"><div class="sv-num">06</div><div class="sv-title" data-i18n="sv6.title">Renovasi Total</div><div class="sv-desc" data-i18n="sv6.desc">Transformasi penuh ruangan lama menjadi baru dengan perencanaan dan eksekusi profesional.</div></div></div>
+  </div>
+</section>
+
+<!-- ════════════ PORTFOLIO ════════════ -->
+<section id="portfolio">
+  <div class="pf-head">
+    <div class="rv"><p class="s-label" data-i18n="pf.label">Portofolio</p><h2 class="s-title" data-i18n="pf.title">Karya Terbaik<br><em class="g">yang Berbicara</em></h2></div>
+  </div>
+  <div class="pf-filters rv" id="pf-filters">
+    <button class="pf-filter active" data-f="all" data-i18n="pf.f.all">Semua</button>
+    <button class="pf-filter" data-f="residensial" data-i18n="pf.f.res">Residensial</button>
+    <button class="pf-filter" data-f="komersial" data-i18n="pf.f.kom">Komersial</button>
+    <button class="pf-filter" data-f="restoran" data-i18n="pf.f.rst">Restoran &amp; Cafe</button>
+    <button class="pf-filter" data-f="hotel" data-i18n="pf.f.htl">Hotel</button>
+    <button class="pf-filter" data-f="furnitur" data-i18n="pf.f.fur">Furnitur</button>
+  </div>
+  <div class="pf-grid" id="pf-grid"></div>
+</section>
+
+<!-- ════════════ STATS ════════════ -->
+<section id="stats">
+  <div class="st-grid">
+    <div class="st-item rv d1"><div><span class="n" data-cnt="250">0</span><span class="u">+</span></div><div class="l" data-i18n="st.s1">Proyek Selesai</div></div>
+    <div class="st-item rv d2"><div><span class="n" data-cnt="15">0</span><span class="u">+</span></div><div class="l" data-i18n="st.s2">Tahun Pengalaman</div></div>
+    <div class="st-item rv d3"><div><span class="n" data-cnt="180">0</span><span class="u">+</span></div><div class="l" data-i18n="st.s3">Klien Puas</div></div>
+    <div class="st-item rv d4"><div><span class="n" data-cnt="35">0</span><span class="u">+</span></div><div class="l" data-i18n="st.s4">Tim Profesional</div></div>
+  </div>
+</section>
+
+<!-- ════════════ PROCESS ════════════ -->
+<section id="process">
+  <div class="pr-head rv">
+    <p class="s-label" style="text-align:center;display:block" data-i18n="pr.label">Cara Kerja</p>
+    <h2 class="s-title" style="text-align:center" data-i18n="pr.title">Bagaimana Kami<br><em class="g">Bekerja untuk Anda</em></h2>
+  </div>
+  <div class="pr-steps">
+    <div class="pr-step rv d1"><div class="pr-num">01</div><div class="pr-step-title" data-i18n="pr.s1t">Konsultasi</div><div class="pr-step-desc" data-i18n="pr.s1d">Diskusi mendalam untuk memahami kebutuhan, selera, dan anggaran Anda</div></div>
+    <div class="pr-step rv d2"><div class="pr-num">02</div><div class="pr-step-title" data-i18n="pr.s2t">Desain Konsep</div><div class="pr-step-desc" data-i18n="pr.s2d">Tim desainer merancang konsep visual dan layout ruangan yang optimal</div></div>
+    <div class="pr-step rv d3"><div class="pr-num">03</div><div class="pr-step-title" data-i18n="pr.s3t">Presentasi 3D</div><div class="pr-step-desc" data-i18n="pr.s3d">Penyajian render 3D lengkap dengan pilihan material dan estimasi biaya</div></div>
+    <div class="pr-step rv d4"><div class="pr-num">04</div><div class="pr-step-title" data-i18n="pr.s4t">Eksekusi</div><div class="pr-step-desc" data-i18n="pr.s4d">Pengerjaan oleh tenaga profesional berpengalaman dengan material premium</div></div>
+    <div class="pr-step rv" style="transition-delay:.5s"><div class="pr-num">05</div><div class="pr-step-title" data-i18n="pr.s5t">Serah Terima</div><div class="pr-step-desc" data-i18n="pr.s5d">Inspeksi menyeluruh, finishing sempurna, dan serah terima proyek bergaransi</div></div>
+  </div>
+</section>
+
+<!-- ════════════ TEAM ════════════ -->
+<section id="team">
+  <div class="rv" style="text-align:center;margin-bottom:.5rem">
+    <p class="s-label" style="display:block;text-align:center" data-i18n="team.label">Tim Kami</p>
+    <h2 class="s-title" style="text-align:center" data-i18n="team.title">Para <em class="g">Ahli di Balik</em> Karya</h2>
+  </div>
+  <div class="tm-grid">
+    <div class="tm-card rv d1"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt="Direktur" loading="lazy"><div class="tm-info"><div class="tm-name">Budi Hartono</div><div class="tm-role" data-i18n="team.r1">Direktur Utama</div></div></div>
+    <div class="tm-card rv d2"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=80" alt="Lead Designer" loading="lazy"><div class="tm-info"><div class="tm-name">Siti Rahayu</div><div class="tm-role" data-i18n="team.r2">Lead Interior Designer</div></div></div>
+    <div class="tm-card rv d3"><img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=500&q=80" alt="Project Manager" loading="lazy"><div class="tm-info"><div class="tm-name">Ahmad Fauzi</div><div class="tm-role" data-i18n="team.r3">Project Manager</div></div></div>
+    <div class="tm-card rv d4"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt="Arsitek" loading="lazy"><div class="tm-info"><div class="tm-name">Dewi Susanti</div><div class="tm-role" data-i18n="team.r4">Senior Architect</div></div></div>
+  </div>
+</section>
+
+<!-- ════════════ TESTIMONIALS ════════════ -->
+<section id="testimonials">
+  <div class="ts-head rv">
+    <div><p class="s-label" data-i18n="ts.label">Testimonial</p><h2 class="s-title" data-i18n="ts.title">Kata Klien <em class="g">Kami</em></h2></div>
+    <div class="ts-nav">
+      <button onclick="tsNav(-1)" aria-label="Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+      <button onclick="tsNav(1)" aria-label="Berikutnya"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+  <div class="ts-track-wrap"><div class="ts-track" id="ts-track"></div></div>
+</section>
+
+<!-- ════════════ CTA ════════════ -->
+<section id="cta">
+  <div class="cta-inner rv">
+    <p class="s-label" style="display:block;text-align:center" data-i18n="cta.label">Mulai Proyek Anda</p>
+    <h2 class="cta-title" data-i18n="cta.title">Siap Wujudkan<br><em class="g">Ruang Impian Anda?</em></h2>
+    <p class="cta-desc" data-i18n="cta.desc">Hubungi kami sekarang untuk konsultasi gratis. Tim ahli kami siap membantu mewujudkan interior impian Anda dengan layanan terbaik dan anggaran yang transparan.</p>
+    <div class="cta-btns">
+      <a href="#contact" class="btn-g" data-i18n="cta.btn1">Hubungi Kami</a>
+      <a href="https://wa.me/6281234567890" class="btn-o" target="_blank" rel="noopener"><i class="fab fa-whatsapp" style="margin-right:6px"></i><span data-i18n="cta.btn2">WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT ════════════ -->
+<section id="contact">
+  <div class="rv">
+    <p class="s-label" data-i18n="co.label">Hubungi Kami</p>
+    <h2 class="s-title" data-i18n="co.title">Mari <em class="g">Berdiskusi</em></h2>
+    <p class="s-desc" style="margin-bottom:2.5rem" data-i18n="co.desc">Kami siap melayani konsultasi dan menjawab pertanyaan Anda kapan saja.</p>
+    <div class="co-list">
+      <div class="co-item"><div class="co-ico"><i class="fas fa-map-marker-alt"></i></div><div><div class="co-lbl" data-i18n="co.addr.lbl">Alamat</div><div class="co-val" data-i18n="co.addr.val">Jl. Sudirman No. 123, Jakarta Selatan 12190</div></div></div>
+      <div class="co-item"><div class="co-ico"><i class="fas fa-phone"></i></div><div><div class="co-lbl" data-i18n="co.phone.lbl">Telepon</div><div class="co-val">+62 21 1234 5678</div></div></div>
+      <div class="co-item"><div class="co-ico"><i class="fab fa-whatsapp"></i></div><div><div class="co-lbl">WhatsApp</div><div class="co-val">+62 812 3456 7890</div></div></div>
+      <div class="co-item"><div class="co-ico"><i class="fas fa-envelope"></i></div><div><div class="co-lbl">Email</div><div class="co-val">info@jayainterior.co.id</div></div></div>
+      <div class="co-item"><div class="co-ico"><i class="fas fa-clock"></i></div><div><div class="co-lbl" data-i18n="co.hours.lbl">Jam Operasional</div><div class="co-val" data-i18n="co.hours.val">Senin – Sabtu: 08.00 – 17.00 WIB</div></div></div>
+    </div>
+  </div>
+  <div class="co-form rv d2">
+    <p class="s-label" data-i18n="co.form.label">Kirim Pesan</p>
+    <h3 class="s-title" style="font-size:1.75rem;margin-bottom:2rem" data-i18n="co.form.title">Form <em class="g">Konsultasi</em></h3>
+    <div class="fg"><label class="fl" for="cn" data-i18n="co.form.name">Nama Lengkap</label><input class="fi" id="cn" data-i18n-ph="co.form.name.ph" placeholder="Nama Anda" autocomplete="name"></div>
+    <div class="fg"><label class="fl" for="ce">Email</label><input class="fi" id="ce" type="email" data-i18n-ph="co.form.email.ph" placeholder="email@anda.com" autocomplete="email"></div>
+    <div class="fg"><label class="fl" for="cp" data-i18n="co.form.phone">Nomor Telepon</label><input class="fi" id="cp" type="tel" placeholder="+62…" autocomplete="tel"></div>
+    <div class="fg"><label class="fl" for="cs" data-i18n="co.form.service">Jenis Layanan</label>
+      <select class="fi" id="cs">
+        <option value="" data-i18n="co.form.service.ph">Pilih layanan…</option>
+        <option value="Interior Residensial" data-i18n="sv1.title">Interior Residensial</option>
+        <option value="Interior Komersial" data-i18n="sv2.title">Interior Komersial</option>
+        <option value="Furnitur Custom" data-i18n="sv3.title">Furnitur Custom</option>
+        <option value="Restoran &amp; Cafe" data-i18n="sv4.title">Restoran &amp; Cafe</option>
+        <option value="Hotel &amp; Hospitality" data-i18n="sv5.title">Hotel &amp; Hospitality</option>
+        <option value="Renovasi Total" data-i18n="sv6.title">Renovasi Total</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl" for="cm" data-i18n="co.form.msg">Pesan</label><textarea class="fi" id="cm" data-i18n-ph="co.form.msg.ph" placeholder="Ceritakan kebutuhan proyek Anda…"></textarea></div>
+    <button class="btn-g" style="width:100%" onclick="submitContact()"><span data-i18n="co.form.submit">Kirim Pesan</span> <i class="fas fa-arrow-right" style="margin-left:8px"></i></button>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <div class="n-logo" style="margin-bottom:1rem">
+        <div class="n-logo-icon">JB</div>
+        <div class="n-logo-txt"><div class="name">PT Jayainterior</div><div class="sub">Berkah Selalu</div></div>
+      </div>
+      <p class="desc" data-i18n="ft.desc">Kontraktor interior terpercaya dengan 15 tahun pengalaman menghadirkan ruang yang indah, fungsional, dan berkarakter di seluruh Indonesia.</p>
+      <div class="ft-soc">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="ft-col"><h4 data-i18n="ft.col1">Layanan</h4><ul>
+      <li><a href="#services" data-i18n="sv1.title">Interior Residensial</a></li>
+      <li><a href="#services" data-i18n="sv2.title">Interior Komersial</a></li>
+      <li><a href="#services" data-i18n="sv3.title">Furnitur Custom</a></li>
+      <li><a href="#services" data-i18n="sv4.title">Restoran &amp; Cafe</a></li>
+      <li><a href="#services" data-i18n="sv5.title">Hotel &amp; Hospitality</a></li>
+      <li><a href="#services" data-i18n="sv6.title">Renovasi Total</a></li>
+    </ul></div>
+    <div class="ft-col"><h4 data-i18n="ft.col2">Perusahaan</h4><ul>
+      <li><a href="#about" data-i18n="ft.l.about">Tentang Kami</a></li>
+      <li><a href="#portfolio" data-i18n="nav.portfolio">Portofolio</a></li>
+      <li><a href="#process" data-i18n="ft.l.process">Cara Kerja</a></li>
+      <li><a href="#team" data-i18n="ft.l.team">Tim Kami</a></li>
+      <li><a href="#testimonials" data-i18n="ts.label">Testimonial</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
+    </ul></div>
+    <div class="ft-col"><h4 data-i18n="ft.col3">Kontak</h4><ul>
+      <li><a href="#">Jl. Sudirman No. 123, Jakarta</a></li>
+      <li><a href="tel:+62211234567">+62 21 1234 5678</a></li>
+      <li><a href="mailto:info@jayainterior.co.id">info@jayainterior.co.id</a></li>
+      <li><a href="#" data-i18n="co.hours.val.short">Sen – Sab: 08.00 – 17.00</a></li>
+    </ul></div>
+  </div>
+  <div class="ft-bot">
+    <p data-i18n="ft.copy">© 2025 PT Jayainterior Berkah Selalu. All rights reserved.</p>
+    <p data-i18n="ft.made">Designed with <span style="color:var(--gold)">♦</span> in Jakarta</p>
+  </div>
+</footer>
+
+<!-- Floats -->
+<a href="https://wa.me/6281234567890" class="wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<button class="top-btn" id="top-btn" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- Floating CTA -->
+<div id="float-cta">
+  <button class="float-cta-inner" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    <i class="fas fa-comments"></i>
+    <span id="float-cta-text" data-i18n="float.cta">Konsultasi Gratis</span>
+  </button>
+  <button id="float-cta-close" onclick="document.getElementById('float-cta').style.display='none'" aria-label="Close">×</button>
+</div>
+
+<!-- ════════════ LOGIN MODAL ════════════ -->
+<div class="modal-bg" id="m-login">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('m-login')"><i class="fas fa-times"></i></button>
+    <p class="modal-sub" data-i18n="login.sub">Panel Admin</p>
+    <h2 class="modal-title" data-i18n="login.title">Login <em style="font-style:italic;color:var(--gold)">Admin</em></h2>
+    <div class="err-box" id="login-err" data-i18n="login.err">Username atau password salah.</div>
+    <div class="fg">
+      <label class="fl" for="lu" data-i18n="login.user">Username</label>
+      <input class="fi" id="lu" placeholder="admin" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="fg">
+      <label class="fl" for="lp" data-i18n="login.pass">Password</label>
+      <input class="fi" id="lp" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-g" id="login-btn" style="width:100%;margin-top:.4rem" onclick="doLogin()">
+      <span data-i18n="login.btn">Masuk</span> <i class="fas fa-sign-in-alt" style="margin-left:8px"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ════════════ ADMIN PANEL MODAL ════════════ -->
+<div class="modal-bg" id="m-admin">
+  <div class="modal wide">
+    <button class="modal-x" onclick="closeModal('m-admin');adminLogout()"><i class="fas fa-times"></i></button>
+    <p class="modal-sub" data-i18n="adm.sub">Dashboard Admin</p>
+    <h2 class="modal-title" data-i18n="adm.title">Panel <em style="font-style:italic;color:var(--gold)">Manajemen</em></h2>
+    <div class="adm-tabs">
+      <button class="adm-tab active" onclick="adTab('upload',this)" data-i18n="adm.tab1">Upload Karya</button>
+      <button class="adm-tab" onclick="adTab('manage',this)" data-i18n="adm.tab2">Kelola Portofolio</button>
+    </div>
+
+    <!-- Upload tab -->
+    <div class="adm-pane active" id="adp-upload">
+      <div class="up-area" id="up-area" onclick="document.getElementById('fi-img').click()" role="button" tabindex="0">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p data-i18n="adm.up.hint">Klik atau seret &amp; lepas foto di sini</p>
+        <p class="small">JPG, PNG, WEBP — maks. 5 MB</p>
+      </div>
+      <input type="file" id="fi-img" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handleFile(this)">
+      <img id="up-prev" class="up-prev" alt="Preview gambar">
+      <div class="fg"><label class="fl" for="up-title" data-i18n="adm.up.title.lbl">Judul Proyek</label><input class="fi" id="up-title" data-i18n-ph="adm.up.title.ph" placeholder="Contoh: Villa Modern Bintaro"></div>
+      <div class="fg"><label class="fl" for="up-cat" data-i18n="adm.up.cat">Kategori</label>
+        <select class="fi" id="up-cat">
+          <option value="residensial" data-i18n="pf.f.res">Residensial</option>
+          <option value="komersial" data-i18n="pf.f.kom">Komersial</option>
+          <option value="restoran" data-i18n="pf.f.rst">Restoran &amp; Cafe</option>
+          <option value="hotel" data-i18n="pf.f.htl">Hotel</option>
+          <option value="furnitur" data-i18n="pf.f.fur">Furnitur</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl" for="up-desc" data-i18n="adm.up.desc.lbl">Deskripsi Singkat</label><textarea class="fi" id="up-desc" data-i18n-ph="adm.up.desc.ph" placeholder="Deskripsi singkat proyek ini…" style="min-height:80px"></textarea></div>
+      <button class="btn-g" id="upload-btn" style="width:100%" onclick="uploadItem()">
+        <i class="fas fa-plus" style="margin-right:8px"></i><span data-i18n="adm.up.btn">Tambah ke Portofolio</span>
+      </button>
+    </div>
+
+    <!-- Manage tab -->
+    <div class="adm-pane" id="adp-manage">
+      <p class="adm-count"><span data-i18n="adm.total">Total:</span> <span id="adm-count">0</span> item</p>
+      <div class="adm-list" id="adm-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ LIGHTBOX ════════════ -->
+<div id="lbx">
+  <button id="lbx-x" onclick="closeLbx()"><i class="fas fa-times"></i></button>
+  <img id="lbx-img" src="" alt="Foto portfolio">
+  <div id="lbx-info"><div id="lbx-title"></div><div id="lbx-cat"></div></div>
+</div>
+
+<!-- Toast -->
+<div id="toast" role="alert" aria-live="polite"></div>
+
+<script>
+/* ══════════════════════════════════════════════
+   CONFIG
+   ══════════════════════════════════════════════ */
+const API  = 'api.php';
+const DEMO = false;
+
+/* ══════════════════════════════════════════════
+   TRANSLATIONS
+   ══════════════════════════════════════════════ */
+const T = {
+  id: {
+    'splash.welcome':'— Selamat Datang —',
+    'splash.tag':'Interior Contractor &amp; Design Solutions',
+    'splash.loading':'Memuat halaman…',
+    'nav.home':'Beranda','nav.about':'Tentang Kami','nav.services':'Layanan',
+    'nav.portfolio':'Portofolio','nav.process':'Cara Kerja','nav.contact':'Kontak','nav.admin':'Admin Login',
+    'hero.label':'Interior Contractor Professional',
+    'hero.title':'Ruang yang <em>Bercerita</em><br>Karya yang Abadi',
+    'hero.desc':'Kami merancang dan mewujudkan ruang interior yang mencerminkan karakter, keindahan, dan fungsi. Dari konsep hingga penyelesaian, kami hadir untuk Anda.',
+    'hero.btn1':'Lihat Portofolio','hero.btn2':'Konsultasi Gratis',
+    'hero.stat1':'Proyek Selesai','hero.stat2':'Tahun Pengalaman','hero.stat3':'Klien Puas (%)','hero.scroll':'Scroll',
+    'about.label':'Tentang Kami',
+    'about.title':'Kepercayaan yang<br><em class="g">Terbangun Bertahun-tahun</em>',
+    'about.badge':'Tahun<br>Berpengalaman',
+    'about.desc1':'PT Jayainterior Berkah Selalu adalah perusahaan kontraktor interior terkemuka di Jakarta. Dengan pengalaman lebih dari 15 tahun, kami telah menyelesaikan lebih dari 250 proyek residensial mewah hingga komersial skala besar.',
+    'about.desc2':'Tim desainer berpengalaman dan tenaga ahli terlatih kami berkomitmen menghadirkan kualitas terbaik dalam setiap detail pekerjaan, tepat waktu, dan sesuai anggaran.',
+    'about.val1t':'Kualitas Premium','about.val1d':'Material pilihan, pengerjaan presisi tinggi',
+    'about.val2t':'Tepat Waktu','about.val2d':'Komitmen penyelesaian sesuai jadwal',
+    'about.val3t':'Desain Unik','about.val3d':'Setiap proyek dirancang khusus untuk Anda',
+    'about.val4t':'Bergaransi','about.val4d':'Garansi pengerjaan hingga 2 tahun',
+    'sv.label':'Layanan Kami',
+    'sv.title':'Solusi Interior<br><em class="g">Lengkap untuk Anda</em>',
+    'sv.desc':'Layanan terpadu dari konsultasi desain hingga eksekusi penuh oleh tim profesional.',
+    'sv1.title':'Interior Residensial','sv1.desc':'Wujudkan hunian impian dengan desain elegan yang mencerminkan kepribadian Anda.',
+    'sv2.title':'Interior Komersial','sv2.desc':'Ruang kantor dan bisnis yang dirancang untuk produktivitas dan profesionalisme.',
+    'sv3.title':'Furnitur Custom','sv3.desc':'Furnitur berkualitas tinggi, dibuat khusus sesuai dimensi dan kebutuhan ruang Anda.',
+    'sv4.title':'Restoran &amp; Cafe','sv4.desc':'Atmosfer kuliner yang menggugah selera dan menciptakan pengalaman makan tak terlupakan.',
+    'sv5.title':'Hotel &amp; Hospitality','sv5.desc':'Desain hotel bintang yang menciptakan pengalaman menginap tak terlupakan bagi tamu.',
+    'sv6.title':'Renovasi Total','sv6.desc':'Transformasi penuh ruangan lama menjadi baru dengan perencanaan dan eksekusi profesional.',
+    'pf.label':'Portofolio',
+    'pf.title':'Karya Terbaik<br><em class="g">yang Berbicara</em>',
+    'pf.empty':'Belum ada karya dalam kategori ini.',
+    'pf.f.all':'Semua','pf.f.res':'Residensial','pf.f.kom':'Komersial',
+    'pf.f.rst':'Restoran &amp; Cafe','pf.f.htl':'Hotel','pf.f.fur':'Furnitur',
+    'st.s1':'Proyek Selesai','st.s2':'Tahun Pengalaman','st.s3':'Klien Puas','st.s4':'Tim Profesional',
+    'pr.label':'Cara Kerja',
+    'pr.title':'Bagaimana Kami<br><em class="g">Bekerja untuk Anda</em>',
+    'pr.s1t':'Konsultasi','pr.s1d':'Diskusi mendalam untuk memahami kebutuhan, selera, dan anggaran Anda',
+    'pr.s2t':'Desain Konsep','pr.s2d':'Tim desainer merancang konsep visual dan layout ruangan yang optimal',
+    'pr.s3t':'Presentasi 3D','pr.s3d':'Penyajian render 3D lengkap dengan pilihan material dan estimasi biaya',
+    'pr.s4t':'Eksekusi','pr.s4d':'Pengerjaan oleh tenaga profesional berpengalaman dengan material premium',
+    'pr.s5t':'Serah Terima','pr.s5d':'Inspeksi menyeluruh, finishing sempurna, dan serah terima proyek bergaransi',
+    'team.label':'Tim Kami',
+    'team.title':'Para <em class="g">Ahli di Balik</em> Karya',
+    'team.r1':'Direktur Utama','team.r2':'Lead Interior Designer','team.r3':'Project Manager','team.r4':'Senior Architect',
+    'ts.label':'Testimonial','ts.title':'Kata Klien <em class="g">Kami</em>',
+    'cta.label':'Mulai Proyek Anda',
+    'cta.title':'Siap Wujudkan<br><em class="g">Ruang Impian Anda?</em>',
+    'cta.desc':'Hubungi kami sekarang untuk konsultasi gratis. Tim ahli kami siap membantu mewujudkan interior impian Anda dengan layanan terbaik dan anggaran yang transparan.',
+    'cta.btn1':'Hubungi Kami','cta.btn2':'WhatsApp',
+    'co.label':'Hubungi Kami','co.title':'Mari <em class="g">Berdiskusi</em>',
+    'co.desc':'Kami siap melayani konsultasi dan menjawab pertanyaan Anda kapan saja.',
+    'co.addr.lbl':'Alamat','co.addr.val':'Jl. Sudirman No. 123, Jakarta Selatan 12190',
+    'co.phone.lbl':'Telepon',
+    'co.hours.lbl':'Jam Operasional','co.hours.val':'Senin – Sabtu: 08.00 – 17.00 WIB',
+    'co.hours.val.short':'Sen – Sab: 08.00 – 17.00',
+    'co.form.label':'Kirim Pesan','co.form.title':'Form <em class="g">Konsultasi</em>',
+    'co.form.name':'Nama Lengkap','co.form.name.ph':'Nama Anda',
+    'co.form.email.ph':'email@anda.com','co.form.phone':'Nomor Telepon',
+    'co.form.service':'Jenis Layanan','co.form.service.ph':'Pilih layanan…',
+    'co.form.msg':'Pesan','co.form.msg.ph':'Ceritakan kebutuhan proyek Anda…',
+    'co.form.submit':'Kirim Pesan',
+    'ft.desc':'Kontraktor interior terpercaya dengan 15 tahun pengalaman menghadirkan ruang yang indah, fungsional, dan berkarakter di seluruh Indonesia.',
+    'ft.col1':'Layanan','ft.col2':'Perusahaan','ft.col3':'Kontak',
+    'ft.l.about':'Tentang Kami','ft.l.process':'Cara Kerja','ft.l.team':'Tim Kami',
+    'ft.copy':'© 2025 PT Jayainterior Berkah Selalu. All rights reserved.',
+    'ft.made':'Designed with <span style="color:var(--gold)">♦</span> in Jakarta',
+    'login.sub':'Panel Admin','login.title':'Login <em style="font-style:italic;color:var(--gold)">Admin</em>',
+    'login.err':'Username atau password salah.','login.user':'Username','login.pass':'Password','login.btn':'Masuk',
+    'adm.sub':'Dashboard Admin','adm.title':'Panel <em style="font-style:italic;color:var(--gold)">Manajemen</em>',
+    'adm.tab1':'Upload Karya','adm.tab2':'Kelola Portofolio',
+    'adm.up.hint':'Klik atau seret &amp; lepas foto di sini',
+    'adm.up.title.lbl':'Judul Proyek','adm.up.title.ph':'Contoh: Villa Modern Bintaro',
+    'adm.up.cat':'Kategori','adm.up.desc.lbl':'Deskripsi Singkat',
+    'adm.up.desc.ph':'Deskripsi singkat proyek ini…','adm.up.btn':'Tambah ke Portofolio',
+    'adm.total':'Total:',
+    'float.cta':'Konsultasi Gratis',
+    'toast.sent':'Pesan berhasil terkirim!','toast.fill':'Isi nama dan email terlebih dahulu!',
+    'toast.email':'Format email tidak valid!','toast.conn':'Error koneksi!',
+    'toast.added':'Berhasil ditambahkan!','toast.del':'Dihapus!',
+    'toast.fill.up':'Masukkan judul proyek!','toast.img':'Pilih foto terlebih dahulu!',
+    'toast.size':'Ukuran file maksimal 5 MB!','toast.imgonly':'Hanya file gambar yang diizinkan!',
+  },
+  en: {
+    'splash.welcome':'— Welcome —',
+    'splash.tag':'Interior Contractor &amp; Design Solutions',
+    'splash.loading':'Loading page…',
+    'nav.home':'Home','nav.about':'About Us','nav.services':'Services',
+    'nav.portfolio':'Portfolio','nav.process':'Our Process','nav.contact':'Contact','nav.admin':'Admin Login',
+    'hero.label':'Professional Interior Contractor',
+    'hero.title':'Spaces that <em>Speak</em><br>Craftsmanship that Lasts',
+    'hero.desc':'We design and realize interior spaces that reflect character, beauty, and function. From concept to completion, we are here for you.',
+    'hero.btn1':'View Portfolio','hero.btn2':'Free Consultation',
+    'hero.stat1':'Projects Done','hero.stat2':'Years of Experience','hero.stat3':'Client Satisfaction (%)','hero.scroll':'Scroll',
+    'about.label':'About Us',
+    'about.title':'Trust Built Over <br><em class="g">Many Years</em>',
+    'about.badge':'Years of<br>Experience',
+    'about.desc1':'PT Jayainterior Berkah Selalu is a leading interior contractor company in Jakarta. With over 15 years of experience, we have completed more than 250 residential and large-scale commercial projects.',
+    'about.desc2':'Our experienced design team and skilled professionals are committed to delivering the highest quality in every detail, on time, and within budget.',
+    'about.val1t':'Premium Quality','about.val1d':'Selected materials, high-precision workmanship',
+    'about.val2t':'On Time','about.val2d':'Committed to meeting every schedule',
+    'about.val3t':'Unique Design','about.val3d':'Every project designed especially for you',
+    'about.val4t':'Guaranteed','about.val4d':'Workmanship warranty up to 2 years',
+    'sv.label':'Our Services',
+    'sv.title':'Complete Interior <br><em class="g">Solutions for You</em>',
+    'sv.desc':'Integrated services from design consultation to full execution by a professional team.',
+    'sv1.title':'Residential Interior','sv1.desc':'Create your dream home with elegant design that reflects your personality.',
+    'sv2.title':'Commercial Interior','sv2.desc':'Office and business spaces designed for productivity and professionalism.',
+    'sv3.title':'Custom Furniture','sv3.desc':'High-quality furniture, made specifically to your room\'s dimensions and needs.',
+    'sv4.title':'Restaurant &amp; Cafe','sv4.desc':'Culinary atmosphere that stimulates the senses and creates an unforgettable dining experience.',
+    'sv5.title':'Hotel &amp; Hospitality','sv5.desc':'Star hotel design creating unforgettable experiences for every guest.',
+    'sv6.title':'Total Renovation','sv6.desc':'Full transformation of old spaces with professional planning and execution.',
+    'pf.label':'Portfolio',
+    'pf.title':'Our Best <br><em class="g">Works</em>',
+    'pf.empty':'No works in this category yet.',
+    'pf.f.all':'All','pf.f.res':'Residential','pf.f.kom':'Commercial',
+    'pf.f.rst':'Restaurant &amp; Cafe','pf.f.htl':'Hotel','pf.f.fur':'Furniture',
+    'st.s1':'Projects Done','st.s2':'Years of Experience','st.s3':'Happy Clients','st.s4':'Professional Team',
+    'pr.label':'How We Work',
+    'pr.title':'How We <br><em class="g">Work for You</em>',
+    'pr.s1t':'Consultation','pr.s1d':'In-depth discussion to understand your needs, taste, and budget',
+    'pr.s2t':'Concept Design','pr.s2d':'Design team creates visual concepts and optimal room layouts',
+    'pr.s3t':'3D Presentation','pr.s3d':'Full 3D render presentation with material options and cost estimates',
+    'pr.s4t':'Execution','pr.s4d':'Work carried out by experienced professionals with premium materials',
+    'pr.s5t':'Handover','pr.s5d':'Thorough inspection, perfect finishing, and guaranteed project handover',
+    'team.label':'Our Team',
+    'team.title':'The <em class="g">Experts Behind</em> Every Work',
+    'team.r1':'Managing Director','team.r2':'Lead Interior Designer','team.r3':'Project Manager','team.r4':'Senior Architect',
+    'ts.label':'Testimonials','ts.title':'What Our <em class="g">Clients</em> Say',
+    'cta.label':'Start Your Project',
+    'cta.title':'Ready to Create Your <br><em class="g">Dream Space?</em>',
+    'cta.desc':'Contact us now for a free consultation. Our expert team is ready to help realize your dream interior with the best service and a transparent budget.',
+    'cta.btn1':'Contact Us','cta.btn2':'WhatsApp',
+    'co.label':'Contact Us','co.title':'Let\'s <em class="g">Discuss</em>',
+    'co.desc':'We are ready to serve consultations and answer your questions anytime.',
+    'co.addr.lbl':'Address','co.addr.val':'Jl. Sudirman No. 123, South Jakarta 12190',
+    'co.phone.lbl':'Phone',
+    'co.hours.lbl':'Business Hours','co.hours.val':'Monday – Saturday: 08:00 – 17:00 WIB',
+    'co.hours.val.short':'Mon – Sat: 08:00 – 17:00',
+    'co.form.label':'Send Message','co.form.title':'Consultation <em class="g">Form</em>',
+    'co.form.name':'Full Name','co.form.name.ph':'Your Name',
+    'co.form.email.ph':'email@yours.com','co.form.phone':'Phone Number',
+    'co.form.service':'Service Type','co.form.service.ph':'Choose service…',
+    'co.form.msg':'Message','co.form.msg.ph':'Tell us about your project needs…',
+    'co.form.submit':'Send Message',
+    'ft.desc':'Trusted interior contractor with 15 years of experience delivering beautiful, functional, and characterful spaces across Indonesia.',
+    'ft.col1':'Services','ft.col2':'Company','ft.col3':'Contact',
+    'ft.l.about':'About Us','ft.l.process':'Our Process','ft.l.team':'Our Team',
+    'ft.copy':'© 2025 PT Jayainterior Berkah Selalu. All rights reserved.',
+    'ft.made':'Designed with <span style="color:var(--gold)">♦</span> in Jakarta',
+    'login.sub':'Admin Panel','login.title':'Admin <em style="font-style:italic;color:var(--gold)">Login</em>',
+    'login.err':'Incorrect username or password.','login.user':'Username','login.pass':'Password','login.btn':'Sign In',
+    'adm.sub':'Admin Dashboard','adm.title':'Management <em style="font-style:italic;color:var(--gold)">Panel</em>',
+    'adm.tab1':'Upload Work','adm.tab2':'Manage Portfolio',
+    'adm.up.hint':'Click or drag &amp; drop photo here',
+    'adm.up.title.lbl':'Project Title','adm.up.title.ph':'Example: Modern Villa Bintaro',
+    'adm.up.cat':'Category','adm.up.desc.lbl':'Brief Description',
+    'adm.up.desc.ph':'Brief description of this project…','adm.up.btn':'Add to Portfolio',
+    'adm.total':'Total:',
+    'float.cta':'Free Consultation',
+    'toast.sent':'Message sent successfully!','toast.fill':'Please fill in name and email!',
+    'toast.email':'Invalid email format!','toast.conn':'Connection error!',
+    'toast.added':'Successfully added!','toast.del':'Deleted!',
+    'toast.fill.up':'Please enter a project title!','toast.img':'Please select a photo first!',
+    'toast.size':'Maximum file size is 5 MB!','toast.imgonly':'Only image files are allowed!',
+  }
+};
+
+/* ──────────────── DEMO DATA ──────────────── */
+const DEMO_PF = [
+  {id:1,title:'Villa Modern Bintaro',    category:'residensial',description:'Hunian mewah konsep modern minimalis di Bintaro Sektor 9',  image:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80'},
+  {id:2,title:'Kantor Startup Jakarta',  category:'komersial',  description:'Ruang kerja kreatif yang memotivasi produktivitas tim',       image:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80'},
+  {id:3,title:'Restoran Kebun Rasa',     category:'restoran',   description:'Suasana makan malam yang romantis dan intim',                image:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80'},
+  {id:4,title:'Master Bedroom Pondok Indah',category:'residensial',description:'Kamar tidur utama bergaya kontemporer mewah',            image:'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&q=80'},
+  {id:5,title:'Lobby Hotel Grand',       category:'hotel',      description:'Grand lobby yang memukau tamu dengan sentuhan art deco',      image:'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80'},
+  {id:6,title:'Set Sofa Custom Premium', category:'furnitur',   description:'Furnitur eksklusif buatan tangan, material kulit Italia',    image:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80'},
+];
+const DEMO_TS_ID = [
+  {name:'Budi Santoso',    role:'CEO, PT Maju Bersama',       text:'Jayainterior mengubah kantor kami menjadi ruang yang luar biasa. Tim profesional, tepat waktu, dan hasilnya melampaui ekspektasi kami.',stars:5},
+  {name:'Siti Rahayu',     role:'Pemilik Rumah, Bintaro',     text:'Kamar tidur dan ruang tamu kami kini terasa seperti hotel bintang lima. Desainernya sangat memahami selera dan kebutuhan kami.',stars:5},
+  {name:'Ahmad Wijaya',    role:'Owner, Restoran Nusantara',  text:'Restoran kami langsung ramai setelah direnovasi. Atmosfer yang mereka ciptakan benar-benar menambah nilai bisnis kami secara signifikan.',stars:5},
+  {name:'Dewi Handayani',  role:'Direktur HR, Tech Corp',     text:'Proses kerja sangat terstruktur dan komunikatif. Setiap detail diperhatikan dengan seksama. Sangat puas dengan hasilnya!',stars:5},
+];
+const DEMO_TS_EN = [
+  {name:'Budi Santoso',    role:'CEO, PT Maju Bersama',       text:'Jayainterior transformed our office into an extraordinary space. Professional team, on time, and the results exceeded our expectations.',stars:5},
+  {name:'Siti Rahayu',     role:'Homeowner, Bintaro',         text:'Our bedroom and living room now feel like a five-star hotel. The designer truly understood our taste and needs perfectly.',stars:5},
+  {name:'Ahmad Wijaya',    role:'Owner, Restoran Nusantara',  text:'Our restaurant has been packed since the renovation. The atmosphere they created truly added significant value to our business.',stars:5},
+  {name:'Dewi Handayani',  role:'HR Director, Tech Corp',     text:'The work process was very structured and communicative. Every detail was carefully considered. Highly satisfied with the results!',stars:5},
+];
+
+/* ──────────────── STATE ──────────────── */
+let pf=[], curF='all', tsOff=0, selFile=null, loggedIn=false;
+let currentLang = localStorage.getItem('jaya_lang') || 'id';
+let currentTheme = localStorage.getItem('jaya_theme') || 'dark';
+const TS_W = 360 + 24;
+
+/* ──────────────── THEME ──────────────── */
+function initTheme() {
+  applyTheme(currentTheme);
+}
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('jaya_theme', currentTheme);
+  applyTheme(currentTheme);
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const icon = document.getElementById('theme-icon');
+  const meta = document.getElementById('meta-theme');
+  if (icon) {
+    icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  }
+  if (meta) {
+    meta.content = theme === 'dark' ? '#090805' : '#faf7f2';
+  }
+  // Update meta-theme-color via attribute
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#090805' : '#faf7f2';
+}
+
+/* ──────────────── LANGUAGE ──────────────── */
+function initLang() {
+  applyLang(currentLang);
+}
+function toggleLang() {
+  currentLang = currentLang === 'id' ? 'en' : 'id';
+  localStorage.setItem('jaya_lang', currentLang);
+  applyLang(currentLang);
+  // Re-render testimonials in new language
+  renderTS();
+}
+function applyLang(lang) {
+  const dict = T[lang];
+  document.getElementById('lang-label').textContent = lang === 'id' ? 'ID' : 'EN';
+  document.documentElement.lang = lang;
+
+  // Update text content
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) {
+      el.innerHTML = dict[key];
+    }
+  });
+
+  // Update placeholders
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if (dict[key] !== undefined) {
+      el.placeholder = dict[key].replace(/&amp;/g,'&');
+    }
+  });
+}
+function t(key) {
+  return (T[currentLang] && T[currentLang][key]) ? T[currentLang][key] : (T['id'][key] || key);
+}
+
+/* ──────────────── BOOT ──────────────── */
+window.addEventListener('load', () => {
+  initTheme();
+  initLang();
+
+  /* Splash dismiss */
+  setTimeout(() => {
+    const sp = document.getElementById('splash');
+    if (!sp) return;
+    sp.style.animation = 'splashOut .9s ease forwards';
+    sp.addEventListener('animationend', () => sp.remove(), {once:true});
+  }, 3600);
+
+  initCursor();
+  initScroll();
+  initReveal();
+  initCounters();
+  loadPF();
+  renderTS();
+  initDrag();
+
+  /* Portfolio filter buttons */
+  document.querySelectorAll('.pf-filter').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pf-filter').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    curF = b.dataset.f;
+    renderPF();
+  }));
+
+  /* Close modals on backdrop click */
+  document.querySelectorAll('.modal-bg').forEach(m => m.addEventListener('click', e => {
+    if (e.target === m) closeModal(m.id);
+  }));
+
+  /* Escape key */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-bg.open').forEach(m => closeModal(m.id));
+      closeLbx();
+      closeNav();
+    }
+  });
+
+  document.getElementById('lbx').addEventListener('click', e => {
+    if (e.target === document.getElementById('lbx')) closeLbx();
+  });
+});
+
+/* ──────────────── CURSOR ──────────────── */
+function initCursor() {
+  const c = document.getElementById('cur'), r = document.getElementById('cur-r');
+  if (!c || !r) return;
+  let rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    c.style.left = e.clientX + 'px';
+    c.style.top  = e.clientY + 'px';
+    rx += (e.clientX - rx) * .14;
+    ry += (e.clientY - ry) * .14;
+  });
+  (function tick() {
+    r.style.left = rx + 'px';
+    r.style.top  = ry + 'px';
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button,.pf-item,.sv-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { c.style.transform='translate(-50%,-50%) scale(2.2)'; r.style.opacity='.25'; });
+    el.addEventListener('mouseleave', () => { c.style.transform='translate(-50%,-50%) scale(1)';   r.style.opacity='.5';  });
+  });
+}
+
+/* ──────────────── SCROLL ──────────────── */
+function initScroll() {
+  const nav = document.getElementById('nav');
+  const tb  = document.getElementById('top-btn');
+  const pb  = document.getElementById('progress-bar');
+  const fc  = document.getElementById('float-cta');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+
+    nav.classList.toggle('scrolled', scrolled > 80);
+    if (tb) tb.classList.toggle('vis', scrolled > 500);
+    if (pb) pb.style.width = (total > 0 ? (scrolled / total * 100) : 0) + '%';
+    if (fc) fc.classList.toggle('vis', scrolled > 800);
+  });
+}
+
+/* ──────────────── REVEAL ──────────────── */
+function initReveal() {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); }
+  }), {threshold:.1});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+}
+
+/* ──────────────── COUNTERS ──────────────── */
+function initCounters() {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, tgt = +el.dataset.cnt, dur = 1600, step = tgt/(dur/16);
+      let cur = 0;
+      const ti = setInterval(() => {
+        cur += step;
+        if (cur >= tgt) { cur = tgt; clearInterval(ti); }
+        el.textContent = Math.floor(cur);
+      }, 16);
+      io.unobserve(el);
+    }
+  }), {threshold:.3});
+  document.querySelectorAll('[data-cnt]').forEach(el => io.observe(el));
+}
+
+/* ──────────────── PORTFOLIO ──────────────── */
+async function loadPF() {
+  try {
+    const r = await fetch(`${API}?action=get_portfolio`);
+    const d = await r.json();
+    pf = d.success ? d.data : DEMO_PF;
+  } catch(err) {
+    pf = DEMO_PF;
+  }
+  renderPF();
+  updateAdmList();
+}
+
+function renderPF() {
+  const g = document.getElementById('pf-grid');
+  if (!g) return;
+  const list = curF === 'all' ? pf : pf.filter(p => p.category === curF);
+  if (!list.length) {
+    g.innerHTML = `<div class="pf-empty"><i class="fas fa-images"></i>${t('pf.empty')}</div>`;
+    return;
+  }
+  const layouts = ['','wide','','tall','',''];
+  g.innerHTML = list.map((it, i) => {
+    const cls = layouts[i % layouts.length];
+    return `<div class="pf-item ${cls}" onclick="openLbx('${esc(it.image)}','${esc(it.title)}','${esc(it.category)}')">
+      <img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=60'">
+      <div class="pf-item-ol">
+        <div class="pf-item-cat">${esc(it.category)}</div>
+        <div class="pf-item-name">${esc(it.title)}</div>
+        <div class="pf-item-desc">${esc(it.description || '')}</div>
+      </div>
+      <div class="pf-eye"><i class="fas fa-expand"></i></div>
+    </div>`;
+  }).join('');
+}
+
+/* ──────────────── TESTIMONIALS ──────────────── */
+function renderTS() {
+  const tr = document.getElementById('ts-track');
+  if (!tr) return;
+  const data = currentLang === 'en' ? DEMO_TS_EN : DEMO_TS_ID;
+  tr.innerHTML = data.map((ts, i) =>
+    `<div class="ts-card${i===tsOff?' active':''}">
+      <div class="ts-stars">${'★'.repeat(ts.stars)}</div>
+      <div class="ts-q">"</div>
+      <p class="ts-text">${esc(ts.text)}</p>
+      <div class="ts-auth">
+        <div class="ts-av">${ts.name.charAt(0)}</div>
+        <div><div class="ts-aname">${esc(ts.name)}</div><div class="ts-arole">${esc(ts.role)}</div></div>
+      </div>
+    </div>`
+  ).join('');
+  updateTS();
+}
+
+function updateTS() {
+  const tr = document.getElementById('ts-track');
+  if (!tr) return;
+  tr.style.transform = `translateX(-${tsOff * TS_W}px)`;
+  tr.querySelectorAll('.ts-card').forEach((c,i) => c.classList.toggle('active', i===tsOff));
+}
+
+function tsNav(dir) {
+  const data = currentLang === 'en' ? DEMO_TS_EN : DEMO_TS_ID;
+  tsOff = Math.max(0, Math.min(tsOff + dir, data.length - 1));
+  updateTS();
+}
+
+/* ──────────────── DRAG (testimonials) ──────────────── */
+function initDrag() {
+  const tw = document.querySelector('.ts-track-wrap');
+  if (!tw) return;
+  let sx = 0, dragging = false;
+  tw.addEventListener('touchstart', e => { sx = e.touches[0].clientX; dragging = true; }, {passive:true});
+  tw.addEventListener('touchend',   e => {
+    if (!dragging) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) tsNav(dx < 0 ? 1 : -1);
+    dragging = false;
+  });
+  tw.addEventListener('mousedown',  e => { sx = e.clientX; dragging = true; });
+  tw.addEventListener('mouseup',    e => {
+    if (!dragging) return;
+    const dx = e.clientX - sx;
+    if (Math.abs(dx) > 40) tsNav(dx < 0 ? 1 : -1);
+    dragging = false;
+  });
+}
+
+/* ──────────────── NAV ──────────────── */
+function openNav()  { document.getElementById('nav-ol').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeNav() { document.getElementById('nav-ol').classList.remove('open'); document.body.style.overflow=''; }
+
+/* ──────────────── MODALS ──────────────── */
+function openModal(id)  { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+
+/* ──────────────── LOGIN ──────────────── */
+async function doLogin() {
+  const u = document.getElementById('lu').value.trim();
+  const p = document.getElementById('lp').value;
+  const btn = document.getElementById('login-btn');
+  const errBox = document.getElementById('login-err');
+  errBox.style.display='none';
+  btn.disabled=true;
+  btn.innerHTML='<i class="fas fa-spinner fa-spin" style="margin-right:8px"></i>';
+
+  try {
+    const r = await fetch(API, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'login', username:u, password:p})
+    });
+    const d = await r.json();
+    if (d.success) {
+      sessionStorage.setItem('jaya_tok', d.token || '');
+      loggedIn = true;
+      closeModal('m-login');
+      openModal('m-admin');
+      updateAdmList();
+    } else { errBox.style.display='block'; }
+  } catch {
+    /* fallback demo */
+    if (u==='admin' && p==='admin123') {
+      loggedIn=true; closeModal('m-login'); openModal('m-admin'); updateAdmList();
+    } else { errBox.style.display='block'; }
+  }
+  btn.disabled=false;
+  btn.innerHTML=`<span data-i18n="login.btn">${t('login.btn')}</span> <i class="fas fa-sign-in-alt" style="margin-left:8px"></i>`;
+}
+
+function adminLogout() { loggedIn=false; sessionStorage.removeItem('jaya_tok'); }
+
+/* ──────────────── ADMIN TABS ──────────────── */
+function adTab(name, el) {
+  document.querySelectorAll('.adm-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.adm-pane').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('adp-'+name).classList.add('active');
+}
+
+/* ──────────────── FILE UPLOAD ──────────────── */
+window.addEventListener('load', () => {
+  const a = document.getElementById('up-area');
+  if (!a) return;
+  a.addEventListener('dragover',  e => { e.preventDefault(); a.classList.add('over'); });
+  a.addEventListener('dragleave', () => a.classList.remove('over'));
+  a.addEventListener('drop', e => {
+    e.preventDefault(); a.classList.remove('over');
+    const f = e.dataTransfer.files[0];
+    if (f && f.type.startsWith('image/')) procFile(f);
+    else showToast(t('toast.imgonly'), true);
+  });
+  a.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') document.getElementById('fi-img').click(); });
+}, {once:false});
+
+function handleFile(inp) {
+  const f = inp.files[0];
+  if (!f) return;
+  if (f.size > 5*1024*1024) { showToast(t('toast.size'), true); inp.value=''; return; }
+  procFile(f);
+}
+
+function procFile(f) {
+  selFile = f;
+  const prev = document.getElementById('up-prev');
+  const reader = new FileReader();
+  reader.onload = e => { prev.src = e.target.result; prev.style.display = 'block'; };
+  reader.readAsDataURL(f);
+}
+
+/* ──────────────── UPLOAD ──────────────── */
+async function uploadItem() {
+  const title = document.getElementById('up-title').value.trim();
+  const cat   = document.getElementById('up-cat').value;
+  const desc  = document.getElementById('up-desc').value.trim();
+  const btn   = document.getElementById('upload-btn');
+  if (!title) { showToast(t('toast.fill.up'), true); return; }
+  if (!selFile) { showToast(t('toast.img'), true); return; }
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right:8px"></i>';
+  const fd = new FormData();
+  fd.append('action','upload_portfolio'); fd.append('title',title);
+  fd.append('category',cat); fd.append('description',desc);
+  fd.append('image',selFile); fd.append('token',sessionStorage.getItem('jaya_tok')||'');
+  try {
+    const r = await fetch(API, {method:'POST', body:fd});
+    const d = await r.json();
+    if (d.success) { await loadPF(); resetUpForm(); showToast(t('toast.added')); }
+    else showToast(d.message || t('toast.conn'), true);
+  } catch { showToast(t('toast.conn'), true); }
+  btn.disabled = false;
+  btn.innerHTML = `<i class="fas fa-plus" style="margin-right:8px"></i><span data-i18n="adm.up.btn">${t('adm.up.btn')}</span>`;
+}
+
+function resetUpForm() {
+  document.getElementById('up-title').value='';
+  document.getElementById('up-desc').value='';
+  document.getElementById('up-prev').style.display='none';
+  document.getElementById('fi-img').value='';
+  selFile = null;
+}
+
+/* ──────────────── ADMIN LIST ──────────────── */
+function updateAdmList() {
+  const list = document.getElementById('adm-list');
+  const cnt  = document.getElementById('adm-count');
+  if (!list) return;
+  if (cnt) cnt.textContent = pf.length;
+  if (!pf.length) { list.innerHTML = '<div class="adm-loading">Belum ada item.</div>'; return; }
+  list.innerHTML = pf.map(it => `
+    <div class="adm-item" id="ali-${it.id}">
+      <img class="adm-thumb" src="${esc(it.image)}" alt="${esc(it.title)}" onerror="this.style.opacity='.3'">
+      <div class="adm-info"><div class="nm">${esc(it.title)}</div><div class="ct">${esc(it.category)}</div></div>
+      <button class="adm-del" onclick="delItem(${Number(it.id)})" title="Hapus"><i class="fas fa-trash"></i></button>
+    </div>`).join('');
+}
+
+async function delItem(id) {
+  if (!confirm(currentLang==='en'?'Delete this item from portfolio?':'Hapus item ini dari portofolio?')) return;
+  try {
+    const r = await fetch(API, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'delete_portfolio', id, token: sessionStorage.getItem('jaya_tok')})
+    });
+    const d = await r.json();
+    if (d.success) { await loadPF(); showToast(t('toast.del')); }
+    else showToast(d.message||t('toast.conn'), true);
+  } catch { showToast(t('toast.conn'), true); }
+}
+
+/* ──────────────── LIGHTBOX ──────────────── */
+function openLbx(img, title, cat) {
+  const el = document.getElementById('lbx');
+  document.getElementById('lbx-img').src           = img;
+  document.getElementById('lbx-title').textContent = title;
+  document.getElementById('lbx-cat').textContent   = cat;
+  el.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLbx() {
+  document.getElementById('lbx').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ──────────────── CONTACT FORM ──────────────── */
+async function submitContact() {
+  const n = document.getElementById('cn').value.trim();
+  const e = document.getElementById('ce').value.trim();
+  const p = document.getElementById('cp').value.trim();
+  const s = document.getElementById('cs').value;
+  const m = document.getElementById('cm').value.trim();
+  if (!n || !e) { showToast(t('toast.fill'), true); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { showToast(t('toast.email'), true); return; }
+  try {
+    const r = await fetch(API, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action:'send_contact', name:n, email:e, phone:p, service:s, message:m})
+    });
+    const d = await r.json();
+    if (d.success) {
+      showToast(t('toast.sent'));
+      ['cn','ce','cp','cm'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+      document.getElementById('cs').value = '';
+    } else { showToast(d.message||t('toast.conn'), true); }
+  } catch { showToast(t('toast.conn'), true); }
+}
+
+/* ──────────────── TOAST ──────────────── */
+function showToast(msg, err=false) {
+  const tt = document.getElementById('toast');
+  tt.innerHTML = msg;
+  tt.className = 'toast' + (err?' err':'');
+  tt.classList.add('show');
+  setTimeout(() => tt.classList.remove('show'), 3500);
+}
+
+/* ──────────────── ESCAPE UTIL ──────────────── */
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
